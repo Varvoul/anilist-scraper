@@ -26,6 +26,13 @@ const {
   getCurrentSeason, mapSortParam, transformToV4Format, supabaseRowToV4,
 } = require("../_lib/transform");
 const { withAuth } = require("../_lib/auth");
+// t257: the news endpoints ride THIS function (Hobby plan caps the project at
+// 12 serverless functions and it was already full). resolveNewsRoute() detects
+// the news routes (rewrite mode, path parse, or direct ?route= query) and the
+// gateway delegates to the handlers in _lib/newsroutes/ — withAuth still wraps
+// the combined handler once, so the news routes are auth-protected like every
+// other route here.
+const { newsGateway } = require("../_lib/newsroute-gateway");
 
 const AIRING_QUERY = `
 query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int, $sort: [MediaSort], $format: MediaFormat, $isAdult: Boolean) {
@@ -49,6 +56,10 @@ query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int, $sort:
 const originalHandler = async (req, res) => {
   if (req.method === "OPTIONS") { res.statusCode = 204; res.setHeader("Access-Control-Allow-Origin", "*"); res.end(); return; }
   if (req.method !== "GET" && req.method !== "HEAD") { jsonRes(res, 405, { status: 405, error: "GET only" }); return; }
+
+  // ── t257 news gateway: /v4/news, /v4/anime/{id}/staff, /v4/people/{id},
+  //    /v4/producers[/{id}], /v4/characters/{id}[/pictures] (see gateway header)
+  if (await newsGateway(req, res)) return;
 
   const params = req.query || {};
   const page = Math.max(1, parseInt(params.page, 10) || 1);

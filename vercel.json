@@ -2,30 +2,115 @@
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/api/v4/anime" },
-    { "source": "/p/:secret/:path*", "destination": "/:path*" },
-    { "source": "/v4/anime/:id(\\d+)/voice-actors", "destination": "/api/v4/anime/:id/characters" },
-    { "source": "/v4/season/:season([a-z]+)/year/:year(\\d{4})", "destination": "/api/v4/seasons/:year/:season" },
-    { "source": "/v4/season/:season([a-z]+)/:year(\\d{4})", "destination": "/api/v4/seasons/:year/:season" },
-    { "source": "/v4/seasons/now", "destination": "/api/v4/seasons/current/current" },
-    { "source": "/v4/studio/:name*", "destination": "/api/v4/studios/:name*" },
-    { "source": "/v4/airing", "destination": "/api/v4/anime/airing" },
-    { "source": "/v4/currently-airing", "destination": "/api/v4/anime/airing" },
-    { "source": "/v4/popular", "destination": "/api/v4/anime/popular" },
-    { "source": "/v4/new-releases", "destination": "/api/v4/anime/list?pool=new" },
-    { "source": "/v4/upcoming", "destination": "/api/v4/anime/list?pool=upcoming" },
-    { "source": "/v4/completed", "destination": "/api/v4/anime/list?pool=completed" },
-    { "source": "/v4/trending", "destination": "/api/v4/anime/list?pool=trending" },
-    { "source": "/v4/anime/:pool(new-releases|upcoming|completed|trending)", "destination": "/api/v4/anime/list?pool=:pool" },
-    { "source": "/v4/:path*", "destination": "/api/v4/:path*" }
+    {
+      "source": "/",
+      "destination": "/api/v4/anime"
+    },
+    {
+      "source": "/p/:secret/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/v4/anime/:id(\\d+)/voice-actors",
+      "destination": "/api/v4/anime/:id/characters"
+    },
+    {
+      "source": "/v4/season/:season([a-z]+)/year/:year(\\d{4})",
+      "destination": "/api/v4/seasons/:year/:season"
+    },
+    {
+      "source": "/v4/season/:season([a-z]+)/:year(\\d{4})",
+      "destination": "/api/v4/seasons/:year/:season"
+    },
+    {
+      "source": "/v4/seasons/now",
+      "destination": "/api/v4/seasons/current/current"
+    },
+    {
+      "source": "/v4/studio/:name*",
+      "destination": "/api/v4/studios/:name*"
+    },
+    {
+      "source": "/v4/airing",
+      "destination": "/api/v4/anime/airing"
+    },
+    {
+      "source": "/v4/currently-airing",
+      "destination": "/api/v4/anime/airing"
+    },
+    {
+      "source": "/v4/popular",
+      "destination": "/api/v4/anime/popular"
+    },
+    {
+      "source": "/v4/new-releases",
+      "destination": "/api/v4/anime/list?pool=new"
+    },
+    {
+      "source": "/v4/upcoming",
+      "destination": "/api/v4/anime/list?pool=upcoming"
+    },
+    {
+      "source": "/v4/completed",
+      "destination": "/api/v4/anime/list?pool=completed"
+    },
+    {
+      "source": "/v4/trending",
+      "destination": "/api/v4/anime/list?pool=trending"
+    },
+    {
+      "source": "/v4/anime/:pool(new-releases|upcoming|completed|trending)",
+      "destination": "/api/v4/anime/list?pool=:pool"
+    },
+    {
+      "source": "/v4/news",
+      "destination": "/api/v4/anime?__route=news"
+    },
+    {
+      "source": "/v4/anime/:id(\\d+)/staff",
+      "destination": "/api/v4/anime?__route=anime_staff&__rid=:id"
+    },
+    {
+      "source": "/v4/people/:id(\\d+)",
+      "destination": "/api/v4/anime?__route=people&__rid=:id"
+    },
+    {
+      "source": "/v4/producers/:id(\\d+)",
+      "destination": "/api/v4/anime?__route=producer&__rid=:id"
+    },
+    {
+      "source": "/v4/producers",
+      "destination": "/api/v4/anime?__route=producers"
+    },
+    {
+      "source": "/v4/characters/:id(\\d+)/pictures",
+      "destination": "/api/v4/anime?__route=character_pictures&__rid=:id"
+    },
+    {
+      "source": "/v4/characters/:id(\\d+)",
+      "destination": "/api/v4/anime?__route=character&__rid=:id"
+    },
+    {
+      "source": "/v4/:path*",
+      "destination": "/api/v4/:path*"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET,OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, X-Proxy-Key" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, X-Proxy-Key"
+        }
       ]
     }
   ]

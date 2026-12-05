@@ -19,10 +19,9 @@
 //         change = different key = guaranteed fresh upstream fetch. CDN
 //         s-maxage mirrors the TTL. ?refresh=1 bypasses both layers.
 
-const cache = require("../_lib/cache");
-const { jsonRes, cacheKey } = require("../_lib/http");
-const { withAuth } = require("../_lib/auth");
-const newsCore = require("../_lib/news-core.cjs");
+const cache = require("../cache");
+const { jsonRes, cacheKey } = require("../http");
+const newsCore = require("../news-core.cjs");
 
 const VALID = new Set(Object.keys(newsCore.TTL));
 
@@ -86,4 +85,4 @@ const originalHandler = async (req, res) => {
   }
 };
 
-module.exports = withAuth(originalHandler);
+module.exports = originalHandler; // NEWSROUTE: raw handler — the anime.js gateway applies withAuth once

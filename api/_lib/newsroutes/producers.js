@@ -13,10 +13,9 @@
 //
 // AUTH: withAuth. CACHE: exact-key — list 2h, detail 6h.
 
-const cache = require("../_lib/cache");
-const { jsonRes, cacheKey } = require("../_lib/http");
-const { anilistQuery, transformToV4Format } = require("../_lib/backends");
-const { withAuth } = require("../_lib/auth");
+const cache = require("../cache");
+const { jsonRes, cacheKey } = require("../http");
+const { anilistQuery, transformToV4Format } = require("../backends");
 
 const TTL_LIST = 2 * 60 * 60 * 1000;
 const TTL_DETAIL = 6 * 60 * 60 * 1000;
@@ -180,4 +179,4 @@ const originalHandler = async (req, res) => {
   }
 };
 
-module.exports = withAuth(originalHandler);
+module.exports = originalHandler; // NEWSROUTE: raw handler — the anime.js gateway applies withAuth once

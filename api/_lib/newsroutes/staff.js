@@ -13,10 +13,9 @@
 //
 // AUTH: withAuth. CACHE: exact-key 6h (staff listings are near-static).
 
-const cache = require("../../../_lib/cache");
-const { jsonRes, cacheKey } = require("../../../_lib/http");
-const { anilistQuery } = require("../../../_lib/backends");
-const { withAuth } = require("../../../_lib/auth");
+const cache = require("../cache");
+const { jsonRes, cacheKey } = require("../http");
+const { anilistQuery } = require("../backends");
 
 const TTL_MS = 6 * 60 * 60 * 1000; // 6 h — staff credits rarely change
 
@@ -108,4 +107,4 @@ const originalHandler = async (req, res) => {
   }
 };
 
-module.exports = withAuth(originalHandler);
+module.exports = originalHandler; // NEWSROUTE: raw handler — the anime.js gateway applies withAuth once
