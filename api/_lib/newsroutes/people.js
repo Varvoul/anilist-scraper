@@ -84,7 +84,7 @@ const originalHandler = async (req, res) => {
     const s = d.Staff;
     if (!s) return jsonRes(res, 404, { status: 404, error: "Person not found", meta: { id } });
     const name = s.name || {};
-    const about = (s.description || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").trim() || null;
+    const about = (s.description || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/__+/g, "").replace(/\*+/g, "").replace(/~~/g, "").replace(/[ \t]+/g, " ").trim() || null;
     const data = {
       mal_id: s.id || null, // AniList staff id (see meta.note)
       anilist_id: s.id || null,
@@ -128,6 +128,9 @@ const originalHandler = async (req, res) => {
     cache.put(key, body, TTL_MS);
     return jsonRes(res, 200, body, { "Cache-Control": `public, max-age=60, s-maxage=${TTL_MS / 1000}, stale-while-revalidate=86400`, "X-News-Cache": "MISS" });
   } catch (e) {
+    if (/not found/i.test(String(e.message || e))) {
+      return jsonRes(res, 404, { status: 404, error: "Person not found", meta: { id } });
+    }
     const stale = cache.lookup(key, 365 * 24 * 3600 * 1000, {});
     if (stale && stale.body) {
       return jsonRes(res, 200, { ...stale.body, request_cached: true, _stale: true, _error: String(e.message || e) }, { "Cache-Control": "no-store", "X-News-Cache": "STALE-ERROR" });
