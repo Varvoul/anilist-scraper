@@ -15,7 +15,8 @@
 
 const cache = require("../cache");
 const { jsonRes, cacheKey } = require("../http");
-const { anilistQuery, transformToV4Format } = require("../backends");
+const { anilistQuery } = require("../backends");
+const { transformToV4Format } = require("../transform");
 
 const TTL_LIST = 2 * 60 * 60 * 1000;
 const TTL_DETAIL = 6 * 60 * 60 * 1000;
@@ -62,6 +63,7 @@ query ($id: Int, $page: Int, $perPage: Int) {
 
 function studioToItem(s) {
   return {
+    name: s.name || null,
     mal_id: s.id || null, // AniList studio id (see meta.note)
     anilist_id: s.id || null,
     url: s.siteUrl || (s.id ? `https://anilist.co/studio/${s.id}` : null),

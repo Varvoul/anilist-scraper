@@ -34,7 +34,7 @@ query ($id: Int) {
     characterMedia(page: 1, perPage: 24, sort: [POPULARITY_DESC]) {
       edges {
         characterRole
-        character { id name { full } image { large } }
+        characterName
         node { id idMal title { romaji english userPreferred } coverImage { large } siteUrl format }
       }
     }
@@ -104,13 +104,7 @@ const originalHandler = async (req, res) => {
       const cm = (s.characterMedia && s.characterMedia.edges) || [];
       const sm = (s.staffMedia && s.staffMedia.edges) || [];
       data.voice_roles = cm.map((e) => ({
-        language: null, // AniList does not expose the dub language per edge here
-        character: e.character ? {
-          anilist_id: e.character.id,
-          url: e.character.id ? `https://anilist.co/character/${e.character.id}` : null,
-          images: { jpg: { image_url: (e.character.image && e.character.image.large) || null } },
-          name: (e.character.name && e.character.name.full) || null,
-        } : null,
+        character_name: e.characterName || null,
         role: e.characterRole || null,
         anime: animeSlim(e.node),
       })).filter((x) => x.anime);
